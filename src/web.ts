@@ -7,4 +7,10 @@ export class NativeWebViewWeb extends WebPlugin implements NativeWebViewPlugin {
     console.log('ECHO', options);
     return options;
   }
+
+  async open(options: { url: string }): Promise<{ success: boolean }> {
+    console.log('NativeWebView.open() called in web environment.');
+    window.open(options.url);
+    return { success: true };
+  }
 }
